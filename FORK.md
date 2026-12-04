@@ -14,12 +14,15 @@ Remotes : `origin` = `yjean/slk` (mon fork), `upstream` = `gammons/slk`.
 
 ## Mes contributions
 
-| PR | Branche | État (au 22/11/2026) | Dans `local` |
+| PR | Branche | État (au 04/12/2026) | Dans `local` |
 |---|---|---|---|
-| [#476](https://github.com/gammons/slk/pull/476) fix(ui): attach a pasted file path the terminal quoted or escaped | `fix/paste-quoted-file-paths` | Review de gammons le 16/11 : 2 bugs à corriger + conventions de test. Corrigé le 22/11 (`cf0a6b27`), en attente d'une nouvelle review. | oui |
-| [#507](https://github.com/gammons/slk/pull/507) feat(config): per-workspace default_channel (proposal) | `feat/workspace-default-channel` | Ouverte le 23/11 comme proposition : nouvelle clé de config, c'est à Grant de décider s'il la veut. | oui |
+| [#476](https://github.com/gammons/slk/pull/476) fix(ui): attach a pasted file path the terminal quoted or escaped | `fix/paste-quoted-file-paths` | Mergée le 24/11. | via upstream |
+| [#507](https://github.com/gammons/slk/pull/507) feat(config): per-workspace default_channel (proposal) | `feat/workspace-default-channel` | Mergée le 24/11. | via upstream |
+| [#584](https://github.com/gammons/slk/pull/584) feat(ui): B opens the selected message in the browser | `feat/open-message-in-browser` | Ouverte le 04/12. Propose aussi de passer la touche sur `O` (l'aperçu d'image reste sur `v`). | oui, + `O` en local |
 
 #476 fait qu'un fichier collé ou glissé dans le composer est joint même quand le terminal a « protégé » son chemin : `\ ` (Ghostty, iTerm2), `'…'`, `"…"` ou `file://`. Le chemin tel quel est toujours essayé en premier.
+
+#584 ajoute `B` : ouvre le message sélectionné dans le navigateur via son permalink (celui que copie `Y`). Utile pour les menus déroulants et autres éléments Block Kit que `b` (boutons seulement) ne gère pas.
 
 #507 ajoute `default_channel` dans `[workspaces.<slug>]` : la channel ouverte la première fois qu'un workspace s'affiche dans la session (au lancement, ou au premier passage dessus), à la place de la dernière visitée. Née du #general d'ISPD, renommé `#rocketeers` : impossible à quitter et premier de la liste, il se rouvrait à chaque lancement.
 
@@ -52,6 +55,13 @@ git rebase upstream/main      # une fois une PR mergée upstream, son commit dis
 ```
 
 Pour ajouter un correctif : le faire sur sa propre branche depuis `upstream/main`, ouvrir la PR, puis `git merge <branche>` dans `local`.
+
+**Attention au push** : ce dépôt a `push.default=upstream`, et une branche créée par `git switch -c <branche> upstream/main` suit `main`. Un simple `git push -u origin <branche>` part alors sur `origin/main`. Toujours pousser avec un refspec explicite :
+
+```sh
+git push -u origin <branche>:refs/heads/<branche>
+```
+
 
 ## Avant d'ouvrir ou de mettre à jour une PR
 
