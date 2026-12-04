@@ -23,6 +23,12 @@ Remotes : `origin` = `yjean/slk` (mon fork), `upstream` = `gammons/slk`.
 
 #507 ajoute `default_channel` dans `[workspaces.<slug>]` : la channel ouverte la première fois qu'un workspace s'affiche dans la session (au lancement, ou au premier passage dessus), à la place de la dernière visitée. Née du #general d'ISPD, renommé `#rocketeers` : impossible à quitter et premier de la liste, il se rouvrait à chaque lancement.
 
+## Réglages propres à `local`
+
+Commits qui n'existent que sur `local`, jamais dans une PR :
+
+- **`O` ouvre le message dans le navigateur** (en plus de `B`, la touche proposée upstream). L'aperçu d'image ne garde que `v`. Les tests upstream qui appuyaient sur `O` pour l'aperçu passent par `v` ; `open_in_browser_fork_test.go` vérifie `O`. Au rebase, un conflit dans `keys.go` ou ces tests vient de là.
+
 ## Installation locale
 
 Go est fixé par `mise.local.toml`, exclu via `.git/info/exclude` (le dépôt n'en a pas) : Go 1.26 et golangci-lint 2.14.0, la version de la CI.

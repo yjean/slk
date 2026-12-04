@@ -71,7 +71,7 @@ func TestOKey_DispatchesOpenImagePreviewMsg(t *testing.T) {
 	app.focusedPanel = PanelMessages
 	app.messagepane.SetMessages([]messages.MessageItem{msg})
 
-	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'O', Text: "O"})
+	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'v', Text: "v"})
 	if cmd == nil {
 		t.Fatal("expected non-nil cmd from O key")
 	}
@@ -101,7 +101,7 @@ func TestOKey_NoImageAttachmentNoop(t *testing.T) {
 	app.messagepane.SetMessages([]messages.MessageItem{
 		{TS: "1.0", UserName: "alice", Text: "no images here"},
 	})
-	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'O', Text: "O"})
+	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'v', Text: "v"})
 	if cmd != nil {
 		t.Errorf("expected nil cmd when selected message has no image attachment, got non-nil")
 	}
@@ -113,7 +113,7 @@ func TestOKey_NothingSelectedNoop(t *testing.T) {
 	app := NewApp()
 	app.activeChannelID = "C123"
 	app.focusedPanel = PanelMessages
-	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'O', Text: "O"})
+	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'v', Text: "v"})
 	if cmd != nil {
 		t.Errorf("expected nil cmd when nothing selected, got non-nil")
 	}

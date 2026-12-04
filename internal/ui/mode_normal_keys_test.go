@@ -1753,13 +1753,14 @@ func TestNormalModeKeys(t *testing.T) {
 		},
 
 		// -------------------------------------------------------------
-		// Arm 42: OpenPreview `O` / `v` (mode_normal.go:272)
+		// Arm 42: OpenPreview `v` (mode_normal.go:272). Upstream also
+		// binds O; this fork gives O to OpenInBrowser.
 		// -------------------------------------------------------------
 		{
-			name:     "O emits OpenImagePreviewMsg for the first image attachment",
+			name:     "v emits OpenImagePreviewMsg for the first image attachment",
 			opts:     normalOpts(),
 			setup:    focusMessages,
-			key:      keyPress('O'),
+			key:      keyPress('v'),
 			wantMode: ModeNormal,
 			assert: func(t *testing.T, _ *App, cmd tea.Cmd) {
 				if cmd == nil {
@@ -1777,25 +1778,25 @@ func TestNormalModeKeys(t *testing.T) {
 			},
 		},
 		{
-			name:     "v is the alternate open-preview binding",
+			name:     "O no longer opens the image preview (fork: open in browser)",
 			opts:     normalOpts(),
 			setup:    focusMessages,
-			key:      keyPress('v'),
+			key:      keyPress('O'),
 			wantMode: ModeNormal,
 			assert: func(t *testing.T, _ *App, cmd tea.Cmd) {
 				if cmd == nil {
-					t.Fatal("cmd = nil, want OpenImagePreviewMsg")
+					t.Fatal("cmd = nil, want the permalink lookup")
 				}
-				if _, ok := cmd().(messages.OpenImagePreviewMsg); !ok {
-					t.Errorf("cmd() = %#v, want OpenImagePreviewMsg", cmd())
+				if _, ok := cmd().(messages.OpenImagePreviewMsg); ok {
+					t.Error("O opened the image preview")
 				}
 			},
 		},
 		{
-			name:     "O on a message with no image attachment is a silent no-op",
+			name:     "v on a message with no image attachment is a silent no-op",
 			opts:     normalOpts(),
 			setup:    func(t *testing.T, a *App) { focusMessageAt(t, a, 0) },
-			key:      keyPress('O'),
+			key:      keyPress('v'),
 			wantMode: ModeNormal,
 			assert: func(t *testing.T, _ *App, cmd tea.Cmd) {
 				if cmd != nil {

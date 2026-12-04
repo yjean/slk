@@ -27,7 +27,7 @@ func TestOKey_ImageWithoutThumbnailDownloadsAndOpens(t *testing.T) {
 	app.messagepane.SetMessages([]messages.MessageItem{
 		{TS: "1.0", UserName: "alice", Attachments: []messages.Attachment{svgAttachment()}},
 	})
-	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'O', Text: "O"})
+	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'v', Text: "v"})
 	if cmd == nil {
 		t.Fatal("O on an image without a thumbnail did nothing")
 	}
@@ -45,7 +45,7 @@ func TestOKey_PreviewableImageWinsOverThumbless(t *testing.T) {
 	app.messagepane.SetMessages([]messages.MessageItem{
 		{TS: "1.0", UserName: "alice", Attachments: []messages.Attachment{svgAttachment(), png.Attachments[0]}},
 	})
-	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'O', Text: "O"})
+	cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'v', Text: "v"})
 	if cmd == nil {
 		t.Fatal("expected a cmd")
 	}
@@ -81,7 +81,7 @@ func TestOKey_ThumblessImageWithoutURLNoop(t *testing.T) {
 	app.messagepane.SetMessages([]messages.MessageItem{
 		{TS: "1.0", UserName: "alice", Attachments: []messages.Attachment{att}},
 	})
-	if cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'O', Text: "O"}); cmd != nil {
+	if cmd := app.handleNormalMode(tea.KeyPressMsg{Code: 'v', Text: "v"}); cmd != nil {
 		t.Fatalf("O on an image with neither thumbnail nor download URL returned %#v", cmd())
 	}
 }
